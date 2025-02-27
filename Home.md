@@ -67,6 +67,6 @@ hotfix/{hotfix-name} | Critical fixes (e.g., hotfix/crash-on-launch)
 <pre><code>refactor: optimize API response handling
 </code></pre>
 <hr>
-<p>This guide ensures <strong>consistency, efficiency, and clarity</strong> in your <strong>Flutter &amp; Laravel</strong> project. Would you like me to generate a <strong>README template</strong> with this? 🚀</p></body></html><!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
 </html>
