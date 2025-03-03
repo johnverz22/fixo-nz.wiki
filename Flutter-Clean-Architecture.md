@@ -156,9 +156,62 @@ The **Presentation layer** consists of UI elements and state management. It hand
 
 ### **1. Widgets**
 Reusable UI components that display information or provide user interaction (e.g., buttons, text fields, cards).
+#### Example(Custom Text Field Widget):
+```dart
+import 'package:flutter/material.dart';
+  
+class CustomTextField extends StatelessWidget {
+  final TextEditingController controller;
+  final String label;
+
+  const CustomTextField({super.key, required this.controller, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: TextField(
+        controller: controller,
+        decoration: InputDecoration(labelText: label),
+      ),
+    );
+  }
+}
+
+```
 
 ### **2. Screens**
 Screens represent complete UI views, combining multiple widgets to create an interface (e.g., `home_screen.dart`, `profile_screen.dart`).
+#### Example (Utilizing reusable widgets on a screen scaffold):
+
+```dart
+Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Edit To-Do")),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            CustomTextField(controller: _titleController, label: "Title"),
+            CustomTextField(controller: _descriptionController, label: "Description"),
+            CustomTextField(controller: _categoryController, label: "Category"),
+            CustomCheckbox(
+              label: "Completed",
+              value: _isDone,
+              onChanged: (value) {
+                setState(() {
+                  _isDone = value;
+                });
+              },
+            ),
+            const SizedBox(height: 20),
+            SaveButton(onPressed: _updateTodo),
+          ],
+        ),
+      ),
+    );
+```
+
 
 ### **3. State Management**
 State management handles UI updates based on user interactions or data changes.
