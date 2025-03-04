@@ -13,6 +13,8 @@ Clean Architecture is a software design pattern that promotes separation of conc
 
 Each feature in Clean Architecture is separated into distinct layers:
 
+![image](https://github.com/user-attachments/assets/1c4f8cb7-fe0c-4f25-a7f5-75aa5573073c)
+
 ## **Domain Layer (Brain of the System)**
 The **Domain layer** is independent and contains business logic, rules, and data validation. It does not depend on any external elements, including Flutter. This layer makes decisions and ensures that data follows the rules defined within the application.
 
